@@ -2,7 +2,6 @@ import express from 'express';
 import 'dotenv/config';
 import { setLocale } from 'yup';
 import { fr } from 'yup-locales';
-import session from 'express-session';
 import personne from './routes/personne.route.js';
 import adresse from './routes/adresse.route.js';
 
@@ -12,16 +11,9 @@ const app = express();
 
 
 
-//Configurer la session
-
-app.use(session({
-    secret: 'express-ejs',
-    resave: false,
-    saveUninitialized: false
-}))
 
 //Utiliser le Middleware body-parser
-app.use(express.urlencoded())
+app.use(express.json())
 
 //Configurer les ressources statiques
 app.use(express.static('public'))

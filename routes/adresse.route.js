@@ -1,15 +1,12 @@
-import express, { Router } from 'express';
+import express from 'express'
+// ici, on gère les routes relatives  aux adresses
+const router = express.Router()
 
-//Ici, on gère les routes relatives aux personnes
-const routeur = express.Router()
+router.get('/adresse', (req, res) => {
 
-routeur.get('/', (req, res) => {
-    console.log("adresse");
-    
 })
-
-routeur.post('/', (req, res) => {
+router.post('/adresse', (req, res) => {
 
 })
 
-export default routeur
+export default router
