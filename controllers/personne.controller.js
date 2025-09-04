@@ -81,5 +81,29 @@ const remove = async (req, res, next) => {
 }
 
 
+const update = async (req, res, next) => {
+    if (req.params.id != req.body.id) {
+        return res.sendStatus(400)
+    }
+    if (!await personneRepository.findById(req.params.id)) {
+        return res.sendStatus(404)
+    }
+    personneSchema
+        .validate(req.body, { abortEarly: false })
+        .then(async () => {
+            await personneRepository.update(req.body)
+            return res
+                .status(202)
+                .json(req.body)
 
-export default { showAll, showOne, add, remove }
+        })
+        .catch(err => {
+            console.log(err);
+            return res
+                .sendStatus(500)
+        })
+}
+
+
+
+export default { showAll, showOne, add, remove, update }
